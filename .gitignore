@@ -1,0 +1,14 @@
+# Large datasets & local checkpoints (reproducible via Kaggle starter dataset + training scripts)
+data/
+models/*.pkl
+models/*.pt
+models/engine2_pawpularity.onnx
+models/engine2_pawpularity_q8.onnx
+docs/overview.txt
+docs/data_page.txt
+docs/rules.txt
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

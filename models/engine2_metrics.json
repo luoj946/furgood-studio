@@ -1,0 +1,104 @@
+{
+  "n_images": 9912,
+  "cv_scheme": "StratifiedKFold(n_splits=5, 10-bin Pawpularity)",
+  "backbone": "mobilenetv3_large_100 (multi-task: Pawpularity + 12 composition flags)",
+  "baselines": {
+    "mean_predictor": {
+      "rmse": 20.5912,
+      "mae": 15.426,
+      "pearson_r": -0.006,
+      "spearman_rho": -0.0016
+    },
+    "tabular_12flags_ridge": {
+      "rmse": 20.5929,
+      "mae": 15.4234,
+      "pearson_r": 0.0234,
+      "spearman_rho": 0.0184
+    },
+    "tabular_12flags_hgb": {
+      "rmse": 20.6277,
+      "mae": 15.4427,
+      "pearson_r": 0.0432,
+      "spearman_rho": 0.0364
+    }
+  },
+  "engine2_vision_oof": {
+    "rmse": 20.2346,
+    "mae": 15.284,
+    "pearson_r": 0.3252,
+    "spearman_rho": 0.2701
+  },
+  "fold_rmses": [
+    20.0276,
+    20.5653,
+    20.3077,
+    20.2091,
+    20.0585
+  ],
+  "attribute_roc_auc": {
+    "Subject Focus": 0.7314,
+    "Eyes": 0.7728,
+    "Face": 0.7983,
+    "Near": 0.8959,
+    "Action": 0.4986,
+    "Accessory": 0.6726,
+    "Group": 0.8085,
+    "Collage": 0.9647,
+    "Human": 0.9365,
+    "Occlusion": 0.9064,
+    "Info": 0.86,
+    "Blur": 0.6707
+  },
+  "attribute_mean_roc_auc": 0.793,
+  "error_analysis": {
+    "Low Pawpularity (<25)": {
+      "n": 2353,
+      "mean_true": 17.01,
+      "mean_pred": 34.91,
+      "rmse": 22.3275
+    },
+    "Mid Pawpularity (25-50)": {
+      "n": 5546,
+      "mean_true": 34.98,
+      "mean_pred": 37.01,
+      "rmse": 12.2568
+    },
+    "High Pawpularity (>50)": {
+      "n": 2013,
+      "mean_true": 71.04,
+      "mean_pred": 44.97,
+      "rmse": 31.929
+    },
+    "Blurry Photos (Blur=1)": {
+      "n": 698,
+      "mean_true": 36.28,
+      "mean_pred": 39.13,
+      "rmse": 20.5204
+    },
+    "Sharp Photos (Blur=0)": {
+      "n": 9214,
+      "mean_true": 38.17,
+      "mean_pred": 38.05,
+      "rmse": 20.2128
+    },
+    "Group Photos (Group=1)": {
+      "n": 1282,
+      "mean_true": 38.92,
+      "mean_pred": 38.38,
+      "rmse": 20.526
+    }
+  },
+  "onnx_fp32": {
+    "path": "engine2_pawpularity.onnx",
+    "size_mb": 16.86,
+    "max_diff_vs_pytorch": 0.000359,
+    "cpu_latency_ms": 49.27
+  },
+  "onnx_q8": {
+    "path": "engine2_pawpularity_q8.onnx",
+    "size_mb": 4.42,
+    "max_logit_diff_vs_fp32": 1056.845,
+    "cpu_latency_ms": 169.01
+  },
+  "elapsed_sec": 1265.9
+}

@@ -1,0 +1,30 @@
+{
+  "project": "FurGood Engine (r227_kaggle_petfinder)",
+  "competition": "PetFinder.my - AI Fur Good (Kaggle)",
+  "deadline_utc": "2027-02-28T23:59:59Z",
+  "target_tracks": [
+    "Main Track ($35k: 1st $20k / 2nd $10k / 3rd $5k)",
+    "Budget Deployment Award ($5k)",
+    "Community Engagement Award ($5k)",
+    "Premium Feature Award ($5k)"
+  ],
+  "architecture": {
+    "ml_engines": [
+      "Engine 1: Adoption Risk & Fair Care-Fund Estimator (GroupKFold by RescuerID, calibrated probability + Brier/ECE)",
+      "Engine 2: Pawpularity Photo Uplift Scorer (lightweight CV + ONNX export)"
+    ],
+    "cost_target": "< $0.50 per 1,000 MAU (client-side ONNX/static JSON + cached scoring)",
+    "fundraising_loop": [
+      "Micro-sponsorship (RM 5/15/30) + Sponsor 1:1 Matching Pool on Top-20% high-risk pets",
+      "Simulated FPX/DuitNow/Stripe sandbox checkout (explicitly labeled as simulated)",
+      "Milestone receipt unlock + Bot/abuse guardrails (rate limit, honeypot, anomaly rules)",
+      "Embeddable <script> widget + standalone demo page"
+    ]
+  },
+  "compliance": {
+    "no_live_scraping": true,
+    "writeup_max_words": 1500,
+    "demo_video_max_seconds": 180,
+    "license": "MIT"
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "n_profiles": 14993,
+  "n_rescuers": 5595,
+  "positive_rate_no_adopt_100d": 0.2799,
+  "cv_scheme": "GroupKFold(n_splits=5, group=RescuerID)",
+  "models": {
+    "dummy_prior": {
+      "roc_auc": 0.4623,
+      "pr_auc": 0.2638,
+      "log_loss": 0.5941,
+      "brier": 0.202,
+      "ece": 0.0,
+      "top20_precision": 0.2521,
+      "top20_recall": 0.1801,
+      "top20_lift": 0.901,
+      "top10_precision": 0.2488,
+      "top10_lift": 0.889
+    },
+    "logistic_tabular": {
+      "roc_auc": 0.7286,
+      "pr_auc": 0.5091,
+      "log_loss": 0.5254,
+      "brier": 0.1744,
+      "ece": 0.0109,
+      "top20_precision": 0.5485,
+      "top20_recall": 0.3919,
+      "top20_lift": 1.959,
+      "top10_precision": 0.5964,
+      "top10_lift": 2.131
+    },
+    "hgb_tabular_stats": {
+      "roc_auc": 0.7444,
+      "pr_auc": 0.5288,
+      "log_loss": 0.515,
+      "brier": 0.1705,
+      "ece": 0.013,
+      "top20_precision": 0.5662,
+      "top20_recall": 0.4046,
+      "top20_lift": 2.023,
+      "top10_precision": 0.6351,
+      "top10_lift": 2.269
+    },
+    "tfidf_text_only": {
+      "roc_auc": 0.6305,
+      "pr_auc": 0.3721,
+      "log_loss": 0.5729,
+      "brier": 0.1941,
+      "ece": 0.0162,
+      "top20_precision": 0.3965,
+      "top20_recall": 0.2833,
+      "top20_lift": 1.416,
+      "top10_precision": 0.4156,
+      "top10_lift": 1.485
+    },
+    "engine1_blend_raw": {
+      "roc_auc": 0.7492,
+      "pr_auc": 0.535,
+      "log_loss": 0.5119,
+      "brier": 0.1693,
+      "ece": 0.0149,
+      "top20_precision": 0.5712,
+      "top20_recall": 0.4081,
+      "top20_lift": 2.04,
+      "top10_precision": 0.6391,
+      "top10_lift": 2.283
+    },
+    "engine1_calibrated": {
+      "roc_auc": 0.744,
+      "pr_auc": 0.5233,
+      "log_loss": 0.5165,
+      "brier": 0.1699,
+      "ece": 0.0037,
+      "top20_precision": 0.5679,
+      "top20_recall": 0.4058,
+      "top20_lift": 2.029,
+      "top10_precision": 0.6404,
+      "top10_lift": 2.288
+    }
+  },
+  "client_zero_cost_scorer": {
+    "roc_auc": 0.7035,
+    "pr_auc": 0.4675,
+    "log_loss": 0.5408,
+    "brier": 0.1807,
+    "ece": 0.0087,
+    "top20_precision": 0.5085,
+    "top20_recall": 0.3634,
+    "top20_lift": 1.817,
+    "top10_precision": 0.549,
+    "top10_lift": 1.961
+  },
+  "reliability_bins_calibrated": [
+    {
+      "bin": "0.0-0.1",
+      "count": 2765,
+      "mean_pred": 0.0667,
+      "mean_true": 0.068
+    },
+    {
+      "bin": "0.1-0.2",
+      "count": 3694,
+      "mean_pred": 0.1613,
+      "mean_true": 0.1611
+    },
+    {
+      "bin": "0.2-0.3",
+      "count": 2993,
+      "mean_pred": 0.2475,
+      "mean_true": 0.2536
+    },
+    {
+      "bin": "0.3-0.4",
+      "count": 1715,
+      "mean_pred": 0.3439,
+      "mean_true": 0.3458
+    },
+    {
+      "bin": "0.4-0.5",
+      "count": 1471,
+      "mean_pred": 0.4627,
+      "mean_true": 0.4623
+    },
+    {
+      "bin": "0.5-0.6",
+      "count": 1269,
+      "mean_pred": 0.5234,
+      "mean_true": 0.5209
+    },
+    {
+      "bin": "0.6-0.7",
+      "count": 546,
+      "mean_pred": 0.6252,
+      "mean_true": 0.5952
+    },
+    {
+      "bin": "0.7-0.8",
+      "count": 510,
+      "mean_pred": 0.7346,
+      "mean_true": 0.7314
+    },
+    {
+      "bin": "0.8-0.9",
+      "count": 8,
+      "mean_pred": 0.8265,
+      "mean_true": 1.0
+    },
+    {
+      "bin": "0.9-1.0",
+      "count": 22,
+      "mean_pred": 0.9498,
+      "mean_true": 0.6818
+    }
+  ],
+  "subgroups": {
+    "Dogs": {
+      "n": 8132,
+      "pos_rate": 0.2969,
+      "roc_auc": 0.7465,
+      "brier": 0.1743,
+      "ece": 0.0098
+    },
+    "Cats": {
+      "n": 6861,
+      "pos_rate": 0.2599,
+      "roc_auc": 0.7391,
+      "brier": 0.1647,
+      "ece": 0.0084
+    },
+    "Young (<=3m)": {
+      "n": 7952,
+      "pos_rate": 0.1846,
+      "roc_auc": 0.7085,
+      "brier": 0.1356,
+      "ece": 0.0133
+    },
+    "Juvenile (4-11m)": {
+      "n": 3292,
+      "pos_rate": 0.3627,
+      "roc_auc": 0.684,
+      "brier": 0.2094,
+      "ece": 0.0259
+    },
+    "Adult (>=12m)": {
+      "n": 3749,
+      "pos_rate": 0.4094,
+      "roc_auc": 0.7192,
+      "brier": 0.2082,
+      "ece": 0.0183
+    },
+    "Individual Rescuer (1-3 pets)": {
+      "n": 6353,
+      "pos_rate": 0.3891,
+      "roc_auc": 0.7172,
+      "brier": 0.2111,
+      "ece": 0.077
+    },
+    "Mid Shelter (4-25 pets)": {
+      "n": 4811,
+      "pos_rate": 0.2282,
+      "roc_auc": 0.7336,
+      "brier": 0.1539,
+      "ece": 0.0383
+    },
+    "Large Shelter (>25 pets)": {
+      "n": 3829,
+      "pos_rate": 0.1638,
+      "roc_auc": 0.7828,
+      "brier": 0.1217,
+      "ece": 0.0806
+    },
+    "Injured/Sick (Health>1)": {
+      "n": 515,
+      "pos_rate": 0.3592,
+      "roc_auc": 0.7083,
+      "brier": 0.2054,
+      "ece": 0.0579
+    }
+  },
+  "top_permutation_importances": [
+    [
+      "Age",
+      0.12974
+    ],
+    [
+      "Breed1",
+      0.05354
+    ],
+    [
+      "Quantity",
+      0.02287
+    ],
+    [
+      "PhotoAmt",
+      0.02094
+    ],
+    [
+      "desc_words",
+      0.01135
+    ],
+    [
+      "Fee",
+      0.01066
+    ],
+    [
+      "Sterilized",
+      0.00966
+    ],
+    [
+      "sent_sentences",
+      0.00685
+    ],
+    [
+      "State",
+      0.00653
+    ],
+    [
+      "MaturitySize",
+      0.00558
+    ],
+    [
+      "desc_len",
+      0.00334
+    ],
+    [
+      "FurLength",
+      0.00266
+    ],
+    [
+      "desc_exclam",
+      0.00186
+    ],
+    [
+      "Color1",
+      0.00144
+    ],
+    [
+      "Gender",
+      0.00143
+    ]
+  ],
+  "care_fund_rm_summary": {
+    "median_rm": 315.0,
+    "mean_rm": 328.53,
+    "p90_rm": 460.0,
+    "top20_risk_mean_rm": 410.6
+  },
+  "elapsed_sec": 65.3
+}

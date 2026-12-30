@@ -1,0 +1,49 @@
+{
+  "data_note": "Documented synthetic benchmark with realistic NAT/mobile human overlap & stealth residential click farms (20,000 sessions over 21 days)",
+  "split": "Temporal split: Days 1-14 train, Days 15-21 test",
+  "n_train": 13452,
+  "n_test": 6548,
+  "models": {
+    "rule_only_baseline": {
+      "roc_auc": 0.959,
+      "pr_auc": 0.7301,
+      "threshold": 1.5,
+      "bot_recall": 0.9877,
+      "human_fpr": 0.1352,
+      "nat_mobile_human_fpr": 0.9136,
+      "precision": 0.4795,
+      "sponsor_pool_leakage_prevented_pct": 98.58
+    },
+    "isolation_forest_unsupervised": {
+      "roc_auc": 0.8833,
+      "pr_auc": 0.621,
+      "threshold": -0.0676,
+      "bot_recall": 0.9004,
+      "human_fpr": 0.3646,
+      "nat_mobile_human_fpr": 0.7023,
+      "precision": 0.2374,
+      "sponsor_pool_leakage_prevented_pct": 90.38
+    },
+    "logistic_edge_scorer": {
+      "roc_auc": 0.9908,
+      "pr_auc": 0.9538,
+      "threshold": 0.2394,
+      "bot_recall": 0.9004,
+      "human_fpr": 0.027,
+      "nat_mobile_human_fpr": 0.1873,
+      "precision": 0.8078,
+      "sponsor_pool_leakage_prevented_pct": 91.36
+    },
+    "hgb_full_antifraud": {
+      "roc_auc": 0.9981,
+      "pr_auc": 0.9885,
+      "threshold": 0.746,
+      "bot_recall": 0.9004,
+      "human_fpr": 0.0014,
+      "nat_mobile_human_fpr": 0.0096,
+      "precision": 0.988,
+      "sponsor_pool_leakage_prevented_pct": 90.33
+    }
+  },
+  "elapsed_sec": 3.43
+}
