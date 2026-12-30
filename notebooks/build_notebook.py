@@ -67,29 +67,46 @@ from sklearn.metrics import (
     log_loss,
     mean_absolute_error,
     roc_auc_score,
-    root_mean_squared_error,
 )
 from sklearn.model_selection import GroupKFold, StratifiedKFold
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-# Auto-detect Kaggle vs local environment
-KAGGLE_DIR = Path("/kaggle/input/petfinder-ai-fur-good")
-LOCAL_DIR = Path("../data") if Path("../data/petfinder-adoption-prediction").exists() else Path("data")
-DATA_ROOT = KAGGLE_DIR if KAGGLE_DIR.exists() else LOCAL_DIR
-OUT_DIR = Path("/kaggle/working/furgood_artifacts") if KAGGLE_DIR.exists() else Path("../models")
-OUT_DIR.mkdir(parents=True, exist_ok=True)
+def rmse(y_true, y_pred):
+    return float(np.sqrt(np.mean((np.asarray(y_true, dtype=np.float64) - np.asarray(y_pred, dtype=np.float64)) ** 2)))
 
-ADOPT_DIR = DATA_ROOT / "petfinder-adoption-prediction"
-PAW_DIR = DATA_ROOT / "petfinder-pawpularity-score"
-print(f"DATA_ROOT = {DATA_ROOT}")
-print(f"ADOPT_DIR exists: {ADOPT_DIR.exists()} | PAW_DIR exists: {PAW_DIR.exists()}")"""),
+# Bulletproof auto-discovery across Kaggle (/kaggle/input/...) and local (data/)
+SEARCH_ROOTS = [Path("/kaggle/input"), Path("../data"), Path("data")]
+ADOPT_CSV, SENT_DIR, PAW_CSV = None, None, None
+for root in SEARCH_ROOTS:
+    if not root.exists():
+        continue
+    for p in root.rglob("train.csv"):
+        try:
+            cols = pd.read_csv(p, nrows=1).columns.tolist()
+            if "AdoptionSpeed" in cols and ADOPT_CSV is None:
+                ADOPT_CSV = p
+                cand_sent = p.parent.parent / "train_sentiment"
+                SENT_DIR = cand_sent if cand_sent.exists() else (p.parent / "train_sentiment")
+            elif "Pawpularity" in cols and PAW_CSV is None:
+                PAW_CSV = p
+        except Exception:
+            pass
+    if ADOPT_CSV and PAW_CSV:
+        break
+
+OUT_DIR = Path("/kaggle/working/furgood_artifacts") if Path("/kaggle/working").exists() else Path("../models")
+OUT_DIR.mkdir(parents=True, exist_ok=True)
+print(f"ADOPT_CSV = {ADOPT_CSV}")
+print(f"SENT_DIR  = {SENT_DIR} (exists={bool(SENT_DIR and SENT_DIR.exists())})")
+print(f"PAW_CSV   = {PAW_CSV}")
+assert ADOPT_CSV is not None and PAW_CSV is not None, "Could not locate competition train.csv files""""),
 
     md("""## 1. Exploratory Data Analysis: Quantifying the Funding & Attention Gap
 We inspect both starter datasets (`14,993` adoption profiles across `5,595` rescuers and `9,912` Pawpularity photos) to ground our fundraising product design in empirical Malaysian rescue patterns."""),
 
-    code("""adopt_df = pd.read_csv(ADOPT_DIR / "train" / "train.csv")
-paw_df = pd.read_csv(PAW_DIR / "train.csv")
+    code("""adopt_df = pd.read_csv(ADOPT_CSV)
+paw_df = pd.read_csv(PAW_CSV)
 
 adopt_df["no_adopt_100d"] = (adopt_df["AdoptionSpeed"] == 4).astype(int)
 rescuer_counts = adopt_df["RescuerID"].value_counts()
@@ -183,7 +200,7 @@ def eval_clf(y_true, probs):
         "Top-20% Lift": round(float(y_true[top20].mean() / base), 3),
     }
 
-sent_df = extract_sentiment(adopt_df, ADOPT_DIR / "train_sentiment")
+sent_df = extract_sentiment(adopt_df, SENT_DIR)
 X1 = build_engine1_features(adopt_df, sent_df)
 y1 = adopt_df["no_adopt_100d"].values
 groups = adopt_df["RescuerID"].values
@@ -286,7 +303,7 @@ for fold, (tr, va) in enumerate(splits2):
 
 def reg_m(yt, yp):
     return {
-        "RMSE": round(float(root_mean_squared_error(yt, yp)), 4),
+        "RMSE": round(rmse(yt, yp), 4),
         "MAE": round(float(mean_absolute_error(yt, yp)), 4),
         "Pearson r": round(float(pearsonr(yt, yp)[0]), 4),
         "Spearman rho": round(float(spearmanr(yt, yp)[0]), 4),
