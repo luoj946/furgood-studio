@@ -20,9 +20,9 @@ FurGood Studio runs **all three AI engines 100% client-side in the browser** (ve
    - Strict 5-Fold `GroupKFold(RescuerID)` across 14,993 profiles + 14,442 NLP sentiment JSONs.
    - Full blend: **0.7492 ROC-AUC** (raw) / **0.7440 ROC-AUC**, **0.0037 ECE**, **2.029× Top-20% lift** (OOF isotonic calibrated).
    - Live browser scorer (`app/models/engine1_client.json`, 1.9 KB): **0.7035 ROC-AUC**, **0.0087 ECE**, **1.817× lift**.
-2. **Engine 2 — Multi-Task Pawpularity & 12-Attribute Photo Diagnostics (`models/train_engine2_fast.py`)**:
-   - 5-Fold StratifiedKFold across 9,912 Pawpularity photos: **RMSE 20.2346** (`r=0.3252`) vs. Mean baseline `20.5912`, and **0.7930 mean ROC-AUC** across all 12 photo attributes (`Collage 0.9647`, `Human 0.9365`, `Occlusion 0.9064`, `Near 0.8959`, `Eyes 0.7728`).
-   - Verified **FP32 ONNX (`16.86 MB`, max diff `0.000359` vs. PyTorch, `64.3 ms` browser WASM latency)** after auditing and rejecting dynamic `QUInt8` drift.
+2. **Engine 2 — Dual-Teacher Distilled Pawpularity, 12-Attribute Diagnostics & Shelter Twin (`models/train_engine2_distill.py`)**:
+   - Strict 5-Fold StratifiedKFold across 9,912 Pawpularity photos: offline Dual-Teacher (`Swin-Base-224` + `ConvNeXt-Base-224`) achieves **RMSE 17.5840** (`r=0.5224`, 12-Attr AUC `0.9056`).
+   - Knowledge-distilled **Dual-Head Browser MobileNetV3-Large FP32 ONNX (`17.40 MB`, max diff `1e-6` vs. PyTorch, `44.0 ms` CPU latency)** achieves **5-Fold OOF RMSE 17.8131** (down **-2.4215** from v1 `20.2346`, `r=0.5023`), **0.9203 mean ROC-AUC** across all 12 photo attributes (`Collage 0.9932`, `Human 0.9788`, `Info 0.9787`, `Occlusion 0.9651`, `Near 0.9575`, `Eyes 0.8832`, `Blur 0.8782`), and outputs a **64-dim L2-normalized vector** (`0.8649` cosine alignment with the dual teacher) powering 100% client-side **Shelter Twin** visual matching.
 3. **Engine 3 — Anti-Abuse Sponsored Micro-Donation Shield (`models/train_engine3_antifraud.py`)**:
    - Days 1–14 train / Days 15–21 temporal test (`N = 20,000` with Office/Campus NAT humans & stealth click farms).
    - Cuts legitimate Office/Campus NAT false positives from **91.36%** (Rule-Only) down to **0.96%** (**0.9981 ROC-AUC**, **90.33%** sponsor pool protected).

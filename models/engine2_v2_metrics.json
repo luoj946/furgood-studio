@@ -1,0 +1,93 @@
+{
+  "n_images": 9912,
+  "cv_scheme": "StratifiedKFold(n_splits=5, 10-bin Pawpularity, random_state=42)",
+  "teachers": {
+    "swin_base_224_ridge": {
+      "rmse": 18.0206,
+      "mae": 13.2877,
+      "pearson_r": 0.4841,
+      "spearman_rho": 0.4412
+    },
+    "convnext_base_224_ridge": {
+      "rmse": 17.895,
+      "mae": 13.1495,
+      "pearson_r": 0.495,
+      "spearman_rho": 0.4509
+    },
+    "dual_teacher_ridge": {
+      "rmse": 17.7547,
+      "mae": 13.0018,
+      "pearson_r": 0.5067,
+      "spearman_rho": 0.4658
+    },
+    "dual_teacher_svr": {
+      "rmse": 17.6564,
+      "mae": 12.6426,
+      "pearson_r": 0.5198,
+      "spearman_rho": 0.4805
+    },
+    "dual_teacher_blend": {
+      "rmse": 17.584,
+      "mae": 12.6677,
+      "pearson_r": 0.5224,
+      "spearman_rho": 0.482
+    },
+    "teacher_12attr_mean_roc_auc": 0.9056,
+    "teacher_12attr_roc_auc": {
+      "Subject Focus": 0.9305,
+      "Eyes": 0.8122,
+      "Face": 0.8521,
+      "Near": 0.9367,
+      "Action": 0.7662,
+      "Accessory": 0.8992,
+      "Group": 0.9507,
+      "Collage": 0.9928,
+      "Human": 0.9749,
+      "Occlusion": 0.9529,
+      "Info": 0.9853,
+      "Blur": 0.8139
+    }
+  },
+  "v1_student_baseline_rmse": 20.2346,
+  "v2_distilled_student_oof": {
+    "rmse": 17.8131,
+    "mae": 12.952,
+    "pearson_r": 0.5023,
+    "spearman_rho": 0.4561
+  },
+  "v2_student_fold_rmses": [
+    17.4838,
+    18.1658,
+    18.0121,
+    17.8326,
+    17.5616
+  ],
+  "v2_student_12attr_mean_roc_auc": 0.9203,
+  "v2_student_12attr_roc_auc": {
+    "Subject Focus": 0.9292,
+    "Eyes": 0.8832,
+    "Face": 0.9165,
+    "Near": 0.9575,
+    "Action": 0.714,
+    "Accessory": 0.8959,
+    "Group": 0.9535,
+    "Collage": 0.9932,
+    "Human": 0.9788,
+    "Occlusion": 0.9651,
+    "Info": 0.9787,
+    "Blur": 0.8782
+  },
+  "v2_student_mean_emb_cosine_vs_teacher": 0.8649,
+  "onnx_v2_fp32": {
+    "path": "engine2_pawpularity_v2.onnx",
+    "size_mb": 17.4,
+    "outputs": [
+      "logits[1,13]",
+      "embedding[1,64]"
+    ],
+    "max_diff_logits": 1e-06,
+    "max_diff_embedding": 0.0,
+    "cpu_latency_ms": 44.02
+  },
+  "elapsed_sec": 1995.3
+}

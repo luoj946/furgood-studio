@@ -83,20 +83,25 @@
   <div class="wrap">
     <div class="hero-top">
       <div class="brand">
-        <h1>FurGood Studio &amp; RescueFund</h1>
-        <p>Client-Side AI Digital Fundraising System for PetFinder.my, Shelters &amp; Individual Rescuers</p>
+        <h1 id="i18nTitle">FurGood Studio &amp; RescueFund</h1>
+        <p id="i18nSub">Client-Side AI Digital Fundraising System for PetFinder.my, Shelters &amp; Individual Rescuers</p>
       </div>
-      <div class="badges">
+      <div class="badges" style="align-items:center;">
         <span class="badge">$0.00 Server Inference (Browser ONNX)</span>
-        <span class="badge">&lt;$0.20 / 1,000 MAU</span>
-        <span class="badge">Sandbox Checkout (No Real Charges)</span>
+        <span class="badge">$0.15 / 1,000 MAU</span>
+        <span class="badge">Sandbox Checkout</span>
+        <span style="display:inline-flex;gap:4px;background:rgba(255,255,255,.15);padding:3px;border-radius:999px;">
+          <button onclick="setLang('en')" id="lang-en" style="border:none;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;background:#fff;color:#0f172a;">EN</button>
+          <button onclick="setLang('bm')" id="lang-bm" style="border:none;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;background:transparent;color:#fff;">BM</button>
+          <button onclick="setLang('zh')" id="lang-zh" style="border:none;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;background:transparent;color:#fff;">中文</button>
+        </span>
       </div>
     </div>
     <nav class="tabs">
-      <button class="active" data-tab="tab-feed">1. Smart Match Feed &amp; Urgency (Engine 1)</button>
-      <button data-tab="tab-studio">2. PawCard ONNX Photo Studio (Engine 2)</button>
-      <button data-tab="tab-shield">3. Anti-Abuse Pool Shield (Engine 3)</button>
-      <button data-tab="tab-econ">4. Validation, Economics &amp; Embed</button>
+      <button class="active" data-tab="tab-feed" id="i18nTab1">1. Smart Match Feed &amp; Urgency (Engine 1)</button>
+      <button data-tab="tab-studio" id="i18nTab2">2. PawCard ONNX Studio &amp; Shelter Twin (Engine 2)</button>
+      <button data-tab="tab-shield" id="i18nTab3">3. Anti-Abuse Pool Shield (Engine 3)</button>
+      <button data-tab="tab-econ" id="i18nTab4">4. Validation, Economics &amp; Embed</button>
     </nav>
   </div>
 </header>
@@ -144,7 +149,7 @@
       <div class="panel">
         <div class="section-title" style="margin-top:0;">Upload Any Fresh Pet Photo (Browser ONNX Inference)</div>
         <p style="font-size:13px;color:var(--muted);margin-top:0;">
-          Runs verified <b>MobileNetV3-Large-100 FP32 ONNX (16.86 MB)</b> directly inside your browser via WebAssembly (<b>$0.00</b> server cost, cached locally). Predicts Pawpularity (0–100, 5-fold OOF RMSE 20.23) + 12 photo diagnostics (0.7930 mean ROC-AUC). <i>Note: Extreme Pawpularity (&gt;50) regresses toward the mean and Action is near-random (0.50 AUC), so coaching surfaces only high-confidence diagnostics.</i>
+          Runs verified <b>Dual-Teacher Distilled MobileNetV3-Large FP32 ONNX (17.40 MB)</b> directly inside your browser via WebAssembly (<b>$0.00</b> server cost, cached locally). Distilled from a Swin-Base + ConvNeXt-Base teacher stack (17.58 RMSE), the browser student achieves <b>17.81 5-fold RMSE</b> (down from 20.23 in v1), <b>0.9203 mean ROC-AUC</b> across 12 photo diagnostics, and outputs a 64-D vector (0.865 cosine alignment) for live <b>Shelter Twin</b> matching.
         </p>
         <div id="onnxStatus" class="notice" style="margin-bottom:12px;">Loading browser ONNX model...</div>
         <input type="file" id="photoUpload" accept="image/*" style="margin-bottom:10px;" />
@@ -166,6 +171,10 @@
         <div id="coachingTips" style="font-size:13px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:12px;">
           Actionable photo coaching tips will appear here.
         </div>
+        <div id="shelterTwinBox" style="background:linear-gradient(135deg,#fffbeb,#f0fdfa);border:1px solid #99f6e4;border-radius:12px;padding:12px;margin-bottom:12px;">
+          <div style="font-size:12px;font-weight:800;color:#0f766e;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px;">Community Hook · Live Shelter Twin Match (64-D Browser Vector)</div>
+          <div id="shelterTwinContent" style="font-size:12.5px;color:#334155;">Upload your pet's photo to find their visual lookalike waiting in Malaysian shelters...</div>
+        </div>
         <div id="attrBars"></div>
       </div>
 
@@ -174,6 +183,14 @@
         <p style="font-size:13px;color:var(--muted);margin-top:0;">
           Pet owners &amp; rescuers generate an adoption/fundraising poster in one click. Optional <b>RM 5 / RM 15 tip</b> unlocks HD Shelter Pack &amp; triggers a 1:1 sponsor match for an overlooked shelter twin.
         </p>
+        <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
+          <label style="font-size:12px;font-weight:700;color:var(--muted);align-self:center;margin-right:4px;">Poster Theme:</label>
+          <select id="cardTheme" onchange="renderPawCard()" style="width:auto;padding:5px 10px;font-size:12px;">
+            <option value="teal">Teal Rescue (Default)</option>
+            <option value="amber">Urgent Care Gold</option>
+            <option value="festive">Malaysia Festive (Raya / CNY)</option>
+          </select>
+        </div>
         <canvas id="pawcardCanvas" width="600" height="760"></canvas>
         <div class="btn-row" style="margin-top:12px;">
           <button class="btn" onclick="downloadPawCard()">Download Free PawCard (PNG)</button>
@@ -422,7 +439,7 @@ async function loadOnnx() {
     ort.env.wasm.numThreads = 1;
     const modelUrl = "models/engine2_pawpularity.onnx";
     ORT_SESSION = await ort.InferenceSession.create(modelUrl, { executionProviders: ["wasm"] });
-    st.textContent = "Browser ONNX model ready (MobileNetV3-Large FP32 · 16.86 MB · 100% local WASM · $0.00 server cost).";
+    st.textContent = "Browser ONNX v2 ready (Distilled MobileNetV3-Large FP32 · 17.40 MB · 17.81 RMSE · 0.920 12-Attr AUC · 64-dim Shelter Twin · $0.00 server cost).";
     st.style.background = "#ecfdf5"; st.style.borderColor = "#6ee7b7"; st.style.color = "#065f46";
     loadSamplePhoto(0);
   } catch (e) {
@@ -471,6 +488,30 @@ async function runOnnxOnImage(img) {
   currentPawScore = Math.round(sigmoid(logits[0]) * 100);
   currentAttrs = ATTR_NAMES.map((name, i) => ({ name, prob: sigmoid(logits[i + 1]) }));
 
+  // Shelter Twin 64-dim L2-normalized cosine matching (100% browser-side!)
+  if (out.embedding && out.embedding.data && PETS.length) {
+    const qEmb = out.embedding.data;
+    let bestPet = null, bestIdx = -1, bestSim = -2;
+    PETS.forEach((p, idx) => {
+      if (!p.embedding64 || p.embedding64.length !== qEmb.length) return;
+      let dot = 0;
+      for (let k = 0; k < qEmb.length; k++) dot += qEmb[k] * p.embedding64[k];
+      if (dot > bestSim) { bestSim = dot; bestPet = p; bestIdx = idx; }
+    });
+    if (bestPet) {
+      const simPct = Math.max(50, Math.min(99, Math.round(((bestSim + 1) / 2) * 100)));
+      document.getElementById("shelterTwinContent").innerHTML = `
+        <div style="display:flex;gap:12px;align-items:center;">
+          <img src="${bestPet.image}" alt="${bestPet.name}" style="width:68px;height:68px;object-fit:cover;border-radius:10px;border:2px solid #0d9488;flex-shrink:0;" />
+          <div style="flex:1;">
+            <div style="font-weight:800;color:#0f172a;font-size:13.5px;">${simPct}% Visual Match → ${bestPet.name} (${bestPet.species}, ${bestPet.state})</div>
+            <div style="font-size:12px;color:#475569;margin:2px 0 6px;">Long-stay risk: <b>${Math.round(bestPet.risk_prob*100)}%</b> · Care Goal: <b>RM ${bestPet.target_fund_rm}</b></div>
+            <button class="btn" style="padding:6px 12px;font-size:12px;width:auto;" onclick="openCheckout('Shelter Twin Match: ${bestPet.name.replace(/'/g,"")}', 15, ${bestPet.match_eligible_2x}, ${bestIdx})">Sponsor ${bestPet.name} (RM 15 · 2× Match)</button>
+          </div>
+        </div>`;
+    }
+  }
+
   document.getElementById("pawScore").textContent = currentPawScore + "/100";
   document.getElementById("pawMeta").innerHTML = `Browser WASM latency: <b>${ms} ms</b><br>Server inference cost: <b>$0.00</b>`;
 
@@ -497,7 +538,13 @@ function renderPawCard() {
   const ctx = canvas.getContext("2d");
   const name = document.getElementById("cardName").value || "Rescue Pet";
   const goal = document.getElementById("cardGoal").value || "350";
-  ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, 600, 760);
+  const theme = document.getElementById("cardTheme") ? document.getElementById("cardTheme").value : "teal";
+  const pal = theme === "amber"
+    ? { bg: "#451a03", accent: "#d97706", tag: "URGENT CARE · 2× MATCH" }
+    : theme === "festive"
+    ? { bg: "#7f1d1d", accent: "#b91c1c", tag: "FESTIVE GIVING · MALAYSIA" }
+    : { bg: "#0f172a", accent: "#0d9488", tag: "RESCUEFUND · 2× MATCH" };
+  ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, 600, 760);
   ctx.fillStyle = "#ffffff"; ctx.fillRect(24, 24, 552, 712);
   if (currentPhotoImg) {
     const r = Math.max(520 / currentPhotoImg.width, 410 / currentPhotoImg.height);
@@ -509,9 +556,12 @@ function renderPawCard() {
     ctx.fillStyle = "#e2e8f0"; ctx.fillRect(40, 40, 520, 410);
   }
   // Badge
-  ctx.fillStyle = "#0d9488"; ctx.fillRect(40, 468, 220, 34);
+  ctx.fillStyle = pal.accent; ctx.fillRect(40, 468, 225, 34);
   ctx.fillStyle = "#fff"; ctx.font = "bold 16px system-ui";
   ctx.fillText(`Pawpularity: ${currentPawScore ?? '--'}/100`, 54, 491);
+  ctx.fillStyle = "#f1f5f9"; ctx.fillRect(275, 468, 285, 34);
+  ctx.fillStyle = "#0f172a"; ctx.font = "bold 13px system-ui";
+  ctx.fillText(pal.tag, 290, 490);
 
   ctx.fillStyle = "#0f172a"; ctx.font = "bold 32px system-ui";
   ctx.fillText(`Help ${name} Stay Cared For`, 40, 548);
@@ -520,12 +570,55 @@ function renderPawCard() {
 
   // Progress bar
   ctx.fillStyle = "#e2e8f0"; ctx.fillRect(40, 604, 520, 14);
-  ctx.fillStyle = "#0d9488"; ctx.fillRect(40, 604, 210, 14);
+  ctx.fillStyle = pal.accent; ctx.fillRect(40, 604, 210, 14);
 
   ctx.fillStyle = "#0f172a"; ctx.font = "bold 16px system-ui";
   ctx.fillText("Pledge RM 5 / RM 15 via FurGood × PetFinder.my (Sandbox)", 40, 660);
   ctx.fillStyle = "#64748b"; ctx.font = "14px system-ui";
-  ctx.fillText("100% Client-Side AI · Zero API Overhead · Protected by Anti-Abuse Shield", 40, 704);
+  ctx.fillText("100% Client-Side AI · luoj946.github.io/furgood-studio", 40, 704);
+}
+
+// MALAYSIA TRILINGUAL SWITCHER (EN / BM / ZH — $0.00 client-side i18n)
+const I18N = {
+  en: {
+    title: "FurGood Studio & RescueFund",
+    sub: "Client-Side AI Digital Fundraising System for PetFinder.my, Shelters & Individual Rescuers",
+    t1: "1. Smart Match Feed & Urgency (Engine 1)",
+    t2: "2. PawCard ONNX Studio & Shelter Twin (Engine 2)",
+    t3: "3. Anti-Abuse Pool Shield (Engine 3)",
+    t4: "4. Validation, Economics & Embed",
+  },
+  bm: {
+    title: "FurGood Studio & Dana Penyelamat",
+    sub: "Sistem Kutipan Dana AI Di Pelayar ($0 Pelayan) untuk PetFinder.my, Pusat Perlindungan & Penyelamat Individu",
+    t1: "1. Suapan Bantuan & Risiko (Enjin 1)",
+    t2: "2. Studio Foto ONNX & Kembar Haiwan (Enjin 2)",
+    t3: "3. Perisai Anti-Penipuan Penaja (Enjin 3)",
+    t4: "4. Pengesahan, Kos & Widget",
+  },
+  zh: {
+    title: "FurGood Studio & 守护基金",
+    sub: "面向马来西亚 PetFinder.my 与个体救助人的零服务端 GPU 浏览器端 AI 公益筹款系统",
+    t1: "1. 高危救助匹配与筹款（引擎 1）",
+    t2: "2. PawCard 视觉诊断与收容所双胞胎（引擎 2）",
+    t3: "3. 赞助池防刷护盾（引擎 3）",
+    t4: "4. 模型验证、单位经济与嵌入组件",
+  }
+};
+function setLang(lang) {
+  const d = I18N[lang] || I18N.en;
+  document.getElementById("i18nTitle").textContent = d.title;
+  document.getElementById("i18nSub").textContent = d.sub;
+  document.getElementById("i18nTab1").textContent = d.t1;
+  document.getElementById("i18nTab2").textContent = d.t2;
+  document.getElementById("i18nTab3").textContent = d.t3;
+  document.getElementById("i18nTab4").textContent = d.t4;
+  ["en","bm","zh"].forEach(k => {
+    const b = document.getElementById("lang-" + k);
+    if (!b) return;
+    b.style.background = k === lang ? "#fff" : "transparent";
+    b.style.color = k === lang ? "#0f172a" : "#fff";
+  });
 }
 
 function downloadPawCard() {

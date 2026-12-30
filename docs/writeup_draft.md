@@ -32,12 +32,12 @@ To prevent shelter-ID memorization, all models are evaluated using strict **5-Fo
 - **Subgroup Fairness Audit:** Across Dogs (`AUC 0.7465`, `ECE 0.0098`) and Cats (`AUC 0.7391`, `ECE 0.0084`), calibration stays tight. Because individual rescuers exhibit `38.91%` base risk vs. `16.38%` for large shelters, our Fair Care-Fund allocator weights calibrated risk alongside concrete medical needs (unvaccinated/unsterilized/injured), producing a median target of **RM 315** (mean **RM 328.53**; top-20% high-risk mean **RM 410.60**).
 - **Honest Limitation:** In the extreme tail (`p > 0.90`, `n=22`), observed long-stay rate is `68.18%` due to small-sample isotonic variance; we cap risk multipliers at `p = 0.85` to prevent over-allocation.
 
-### Engine 2 — Multi-Task Pawpularity & 12-Attribute Photo Diagnostics
-Empirical EDA on all **9,912** Pawpularity images (`mean 38.04`, `std 20.59`) revealed that the 12 binary metadata flags have negligible linear signal (`max |r| = 0.0235`). We verify this via 5-Fold StratifiedKFold baselines (`Mean RMSE = 20.5912`, `Ridge = 20.5929`, `HGB = 20.6277`), then train a multi-task **MobileNetV3-Large-100** jointly predicting continuous Pawpularity and all 12 composition attributes:
+### Engine 2 — Dual-Teacher Distilled Pawpularity, 12-Attr Diagnostics & Shelter Twin
+Empirical EDA on all **9,912** Pawpularity images (`mean 38.04`, `std 20.59`) shows the 12 metadata flags carry negligible linear signal (`max |r| = 0.0235`, 5-Fold StratifiedKFold baselines: `Mean RMSE = 20.5912`, `Ridge = 20.5929`, `HGB = 20.6277`). To deliver frontier vision accuracy at **$0.00 server cost**, we build a **Dual-Teacher Knowledge Distillation** pipeline:
 
-- **5-Fold OOF Vision Performance (N=9,912):** **RMSE `20.2346`** (`MAE 15.2840`, `Pearson r = 0.3252`, `Spearman rho = 0.2701`) vs. `20.5912` Mean baseline (`-0.3566` RMSE improvement across all 5 folds: `20.0276`, `20.5653`, `20.3077`, `20.2091`, `20.0585`).
-- **12-Attribute Photo Diagnostics:** **`0.7930` mean ROC-AUC** across all 12 attributes, led by `Collage` (`0.9647`), `Human` (`0.9365`), `Occlusion` (`0.9064`), `Near` (`0.8959`), `Info` (`0.8600`), `Group` (`0.8085`), `Face` (`0.7983`), and `Eyes` (`0.7728`).
-- **Honest Error Analysis & Quantization Audit:** Regression-to-the-mean dominates extreme Pawpularity tails (`High >50`: mean true `71.04` vs. pred `44.97`, `RMSE 31.93`; `Mid 25–50`: `RMSE 12.26`), while `Action` (`n` sparse) sits at `0.4986` AUC—so our coaching UI intentionally surfaces only high-confidence diagnostics (`Blur`, `Occlusion`, `Eyes`, `Near`, `Collage`, `Info`). Furthermore, during ONNX export we audited dynamic `QUInt8` quantization (`4.42 MB`), detected severe numerical drift (`max_logit_diff = 1056.8` on MobileNetV3 Conv/HardSwish layers), and **rejected the drifted Q8 artifact** in favor of verified **FP32 ONNX (`16.86 MB`, max diff `0.000359` vs. PyTorch, `49.3 ms` CPU latency)** cached once in the browser via ONNX Runtime Web WASM.
+- **Offline Dual-Teacher (`Swin-Base-224` + `ConvNeXt-Base-224`):** 5-Fold OOF **RMSE `17.5840`** (`MAE 12.6677`, `Pearson r = 0.5224`, `Spearman rho = 0.4820`; `0.9056` 12-Attr AUC), outperforming single teachers (`Swin 18.0206`, `ConvNeXt 17.8950`).
+- **Distilled Dual-Head Browser Student (`MobileNetV3-Large`, 5-Fold OOF):** Jointly distilling teacher Pawpularity, 12 attributes, and 64-D PCA semantic embeddings drops browser **RMSE from `20.2346` (v1) to `17.8131`** (`-2.4215`, folds: `17.48`, `18.17`, `18.01`, `17.83`, `17.56`; `r = 0.5023`), lifts **12-Attr Mean ROC-AUC from `0.7930` to `0.9203`** (`Collage 0.9932`, `Human 0.9788`, `Info 0.9787`, `Occlusion 0.9651`, `Near 0.9575`, `Eyes 0.8832`, `Blur 0.8782`, `Action 0.7140`), and achieves **`0.8649` cosine alignment** with the 2048-D dual teacher to power instant client-side **Shelter Twin** visual matching.
+- **Honest Quantization Audit:** Dynamic `QUInt8` caused severe drift (`max_logit_diff = 1056.8`) on MobileNetV3 Conv/HardSwish layers and was **rejected**; we ship verified **FP32 ONNX (`17.40 MB`, max diff `1e-6` logits / `0.0` embedding vs. PyTorch, `44.0 ms` CPU)** cached locally in WebAssembly.
 
 ### Engine 3 — Anti-Abuse Sponsored Micro-Donation Verification
 Sponsor-matched micro-donations (`RM 0.50` per verified action) are vulnerable to click farms, while naive IP rate-limiting breaks Malaysian office and university NAT networks. On a documented 20,000-session temporal benchmark (Days 1–14 train, Days 15–21 test) with overlapping **Office/Campus NAT humans** and **Stealth Residential Click Farms**:
@@ -55,7 +55,7 @@ By replacing naive IP caps with behavioral telemetry (interaction cadence, point
 
 ## 3. Product Architecture, UX & Compliance
 - **Live Web App (`app/index.html`) + Embeddable Widget (`app/widget.js`):** One `<script>` tag embeds the RescueFund micro-donation card directly onto any PetFinder.my pet listing page with zero backend changes.
-- **4 Interactive Workflows:** (1) RescueFund High-Need Pet Feed & Custom Pet Scorer (Engine 1), (2) PawCard Studio with live ONNX WASM photo scoring, 12-attribute coaching tips, and downloadable HTML5 Canvas PawCard (Engine 2), (3) Interactive Anti-Fraud Simulator comparing Rule-Only vs. ML on NAT humans and bots (Engine 3), and (4) Transparent Unit Economics & Simulated Malaysian **FPX / DuitNow QR** micro-donation flow.
+- **4 Interactive Workflows (EN / BM / 中文 Trilingual):** (1) RescueFund High-Need Pet Feed & Custom Pet Scorer (Engine 1), (2) PawCard Studio with live distilled ONNX WASM photo scoring, 64-D **Shelter Twin** lookalike matching, 12-attribute coaching, and 3 downloadable HTML5 Canvas PawCard themes (Engine 2), (3) Interactive Anti-Fraud Simulator comparing Rule-Only vs. ML on NAT humans and bots (Engine 3), and (4) Transparent Unit Economics & Simulated Malaysian **FPX / DuitNow QR** micro-donation flow.
 - **Live Links & Reproducibility:**
   - Live Web App (GitHub Pages): `https://luoj946.github.io/furgood-studio/`
   - Public Open-Source Repository (MIT): `https://github.com/luoj946/furgood-studio`
@@ -72,7 +72,7 @@ By replacing naive IP caps with behavioral telemetry (interaction cadence, point
 | Static Hosting & CDN (Cloudflare / GitHub Pages) | **$0.00** | Free tier + Browser Cache API for ONNX weights |
 | Client-Side AI Inference (Engines 1, 2, 3) | **$0.00** | 100% browser WASM + JSON weights |
 | Optional Verification Edge Worker | **$0.00 – $0.15** | Cloudflare Workers free tier (100k req/day) |
-| **Total Operating Cost / 1,000 MAU** | **$0.15/mo (<$0.20)** | **Zero GPU servers; 16.86 MB ONNX cached locally ($0 CDN bandwidth)** |
+| **Total Operating Cost / 1,000 MAU** | **$0.15/mo (<$0.20)** | **Zero GPU servers; 17.40 MB ONNX cached locally ($0 CDN bandwidth)** |
 | Direct Micro-Donations (2.5% conv × RM 30) | **RM 750 (~$168)** | Local FPX / DuitNow QR (~0–1% fee vs. 3.9% cards) |
 | Sponsor-Matched Actions (600 verified × RM 0.50) | **RM 300 (~$67)** | Protected by Engine 3 anti-abuse filter |
 | **Projected Net Funds Raised / 1,000 MAU** | **~RM 1,040 (~$233)** | **Gross RM 1,050 (~$235) after ~1% FPX fees · >1,500× AI-infra ROI** |
