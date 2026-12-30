@@ -60,7 +60,7 @@ By replacing naive IP caps with behavioral telemetry (interaction cadence, point
   - Live Web App (GitHub Pages): `https://luoj946.github.io/furgood-studio/`
   - Public Open-Source Repository (MIT): `https://github.com/luoj946/furgood-studio`
   - Reproducible Kaggle Notebook: `https://www.kaggle.com/code/yetxisi/furgood-studio-rescuefund-zero-gpu-ai-fundraising`
-  - Demo Video (≤3:00): `https://youtu.be/HKJYp9zQOVQ`
+  - Demo Video (≤3:00): `https://youtu.be/0YtlrKb3rn8`
 - **Payout Flow & Sandbox Boundaries:** In production, donors pay via Malaysian **FPX / DuitNow QR** (~0–1% local rail fee) into a PetFinder.my escrow ledger, which disburses verified medical milestones (vaccination, sterilization, vet bills) directly to registered shelters or individual rescuers upon clinic receipt upload, while corporate pet-food sponsors fund the matched pool (`RM 0.50` per Engine 3-verified action). In this live hackathon demo, all payment checkouts and sponsor matching hooks are **explicitly simulated in a sandbox** (no real charges), all uploaded photos stay 100% on-device, zero live PetFinder.my scraping is performed, and code/docs are licensed under **MIT** / **CC BY 4.0**.
 
 ---
