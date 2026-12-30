@@ -100,7 +100,7 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 print(f"ADOPT_CSV = {ADOPT_CSV}")
 print(f"SENT_DIR  = {SENT_DIR} (exists={bool(SENT_DIR and SENT_DIR.exists())})")
 print(f"PAW_CSV   = {PAW_CSV}")
-assert ADOPT_CSV is not None and PAW_CSV is not None, "Could not locate competition train.csv files""""),
+assert ADOPT_CSV is not None and PAW_CSV is not None, 'Could not locate competition train.csv files'"""),
 
     md("""## 1. Exploratory Data Analysis: Quantifying the Funding & Attention Gap
 We inspect both starter datasets (`14,993` adoption profiles across `5,595` rescuers and `9,912` Pawpularity photos) to ground our fundraising product design in empirical Malaysian rescue patterns."""),
