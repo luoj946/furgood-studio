@@ -4,6 +4,8 @@
 Built for the **Kaggle PetFinder.my — AI Fur Good** Research Hackathon.
 
 - **Live Web App (GitHub Pages):** https://luoj946.github.io/furgood-studio/
+- **Reproducible Kaggle Notebook:** https://www.kaggle.com/code/yetxisi/furgood-studio-rescuefund-zero-gpu-ai-fundraising
+- **Demo Video (2:25 HD):** https://youtu.be/HKJYp9zQOVQ
 - **License:** Code under [MIT License](LICENSE); Documentation under CC BY 4.0
 
 ---
