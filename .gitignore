@@ -1,5 +1,5 @@
 # Large datasets & local checkpoints (reproducible via Kaggle starter dataset + training scripts)
-data/
+/data/
 models/*.pkl
 models/*.pt
 models/engine2_pawpularity.onnx
